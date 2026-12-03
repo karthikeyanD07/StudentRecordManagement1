@@ -50,12 +50,12 @@ jobs:
           MSSQL_SA_PASSWORD: "SRMS_CI_Only_Strong_Password_2026!"
       - name: Mount repository scripts into SQL Server container
         run: |
-          docker exec "$SQL_CONTAINER" mkdir -p /work
-          docker cp "$GITHUB_WORKSPACE/database" "$SQL_CONTAINER:/work/database"
+          docker exec "$SQL_CONTAINER" mkdir -p /var/opt/mssql/work
+          docker cp "$GITHUB_WORKSPACE/database" "$SQL_CONTAINER:/var/opt/mssql/work/database"
       - name: Apply committed SQL schema
         run: |
-          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d SRMS_TestOnly -i /work/database/scripts/002_CreateTablesAndConstraints.sql
-          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d SRMS_TestOnly -i /work/database/scripts/003_CreateIndexes.sql
+          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d SRMS_TestOnly -i /var/opt/mssql/work/database/scripts/002_CreateTablesAndConstraints.sql
+          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d SRMS_TestOnly -i /var/opt/mssql/work/database/scripts/003_CreateIndexes.sql
         env:
           MSSQL_SA_PASSWORD: "SRMS_CI_Only_Strong_Password_2026!"
       - name: Restore
