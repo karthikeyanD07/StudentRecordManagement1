@@ -1,0 +1,732 @@
+﻿{
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:5187"
+                     },
+                     {
+                         "key":  "studentEmail",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "teacherEmail",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "invalidTeacherEmail",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "testPassword",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "studentToken",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "teacherToken",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "studentUserId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "teacherUserId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "studentRecordId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "rowVersion",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "staleRowVersion",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "runSuffix",
+                         "value":  ""
+                     }
+                 ],
+    "info":  {
+                 "description":  "Local end-to-end API acceptance workflow. Uses synthetic accounts and a dedicated local test database.",
+                 "name":  "Student Records Management - Assignment 1 Acceptance",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"name\": \"Postman Student\",\n  \"dateOfBirth\": \"2000-01-15\",\n  \"designation\": \"Student\",\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"{{testPassword}}\",\n  \"invitationCode\": null\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/auth/register",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "name":  "01 - Register Student",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student registration returns 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                   "const d = pm.response.json();",
+                                                                   "pm.test(\u0027Registration response contains userId\u0027, function () { pm.expect(d.userId).to.be.a(\u0027number\u0027); });",
+                                                                   "pm.collectionVariables.set(\u0027studentUserId\u0027, d.userId);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/auth/login",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "name":  "02 - Student Login",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student login returns 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "const d = pm.response.json();",
+                                                                   "pm.test(\u0027JWT and Student role are returned\u0027, function () { pm.expect(d.accessToken).to.be.a(\u0027string\u0027).and.not.empty; pm.expect(d.user.designation).to.eql(\u0027Student\u0027); });",
+                                                                   "pm.collectionVariables.set(\u0027studentToken\u0027, d.accessToken);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/students/me",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{studentToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "03 - Student has no record initially",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student own-record endpoint returns 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "pm.test(\u0027Student initially has no record\u0027, function () { const d = pm.response.json(); pm.expect(d.hasRecord).to.eql(false); pm.expect(d.record).to.eql(null); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"name\": \"Invalid Teacher\",\n  \"dateOfBirth\": \"1990-01-15\",\n  \"designation\": \"Teacher\",\n  \"email\": \"{{invalidTeacherEmail}}\",\n  \"password\": \"{{testPassword}}\",\n  \"invitationCode\": null\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/auth/register",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "name":  "04 - Reject Teacher registration without invitation",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Teacher registration without invitation is rejected\u0027, function () { pm.expect(pm.response.code).to.be.oneOf([400, 401, 409]); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"name\": \"Postman Teacher\",\n  \"dateOfBirth\": \"1990-01-15\",\n  \"designation\": \"Teacher\",\n  \"email\": \"{{teacherEmail}}\",\n  \"password\": \"{{testPassword}}\",\n  \"invitationCode\": \"{{teacherInvitationCode}}\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/auth/register",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "name":  "05 - Register Teacher with invitation",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Teacher registration succeeds\u0027, function () { pm.response.to.have.status(201); });",
+                                                                   "const d = pm.response.json();",
+                                                                   "pm.collectionVariables.set(\u0027teacherUserId\u0027, d.userId);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"email\": \"{{teacherEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/auth/login",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "name":  "06 - Teacher Login",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Teacher login returns 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "const d = pm.response.json();",
+                                                                   "pm.test(\u0027Teacher role and token are returned\u0027, function () { pm.expect(d.accessToken).to.be.a(\u0027string\u0027).and.not.empty; pm.expect(d.user.designation).to.eql(\u0027Teacher\u0027); });",
+                                                                   "pm.collectionVariables.set(\u0027teacherToken\u0027, d.accessToken);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/students/eligible-accounts",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{teacherToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "07 - Teacher eligible Student accounts",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Eligible accounts returns 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "pm.test(\u0027Eligible response has items\u0027, function () { pm.expect(pm.response.json().items).to.be.an(\u0027array\u0027); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"studentUserId\": {{studentUserId}},\n  \"enrollmentNumber\": \"POSTMAN-{{runSuffix}}\",\n  \"department\": \"Computer Science\",\n  \"yearOfStudy\": 3\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/students",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{teacherToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "08 - Teacher creates StudentRecord",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Create StudentRecord returns 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                   "const d = pm.response.json();",
+                                                                   "pm.collectionVariables.set(\u0027studentRecordId\u0027, d.studentRecordId);",
+                                                                   "pm.collectionVariables.set(\u0027rowVersion\u0027, d.rowVersion);",
+                                                                   "pm.test(\u0027Created record has an ID and rowVersion\u0027, function () { pm.expect(d.studentRecordId).to.be.a(\u0027number\u0027); pm.expect(d.rowVersion).to.be.a(\u0027string\u0027).and.not.empty; });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/students/{{studentRecordId}}",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{teacherToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "09 - Teacher retrieves StudentRecord",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Teacher retrieves record\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "pm.test(\u0027Record belongs to registered Student\u0027, function () { pm.expect(pm.response.json().studentUserId).to.eql(Number(pm.collectionVariables.get(\u0027studentUserId\u0027))); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"enrollmentNumber\": \"PM-UPD-{{runSuffix}}\",\n  \"department\": \"Information Technology\",\n  \"yearOfStudy\": 4,\n  \"rowVersion\": \"{{rowVersion}}\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PUT",
+                                     "url":  "{{baseUrl}}/api/students/{{studentRecordId}}",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{teacherToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "10 - Teacher updates StudentRecord",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Update returns 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "const d = pm.response.json();",
+                                                                   "pm.collectionVariables.set(\u0027staleRowVersion\u0027, pm.collectionVariables.get(\u0027rowVersion\u0027));",
+                                                                   "pm.collectionVariables.set(\u0027rowVersion\u0027, d.rowVersion);",
+                                                                   "pm.test(\u0027Updated record contains new values\u0027, function () { pm.expect(d.department).to.eql(\u0027Information Technology\u0027); pm.expect(d.yearOfStudy).to.eql(4); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"enrollmentNumber\": \"POSTMAN-STALE-{{runSuffix}}\",\n  \"department\": \"Computer Science\",\n  \"yearOfStudy\": 3,\n  \"rowVersion\": \"{{staleRowVersion}}\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PUT",
+                                     "url":  "{{baseUrl}}/api/students/{{studentRecordId}}",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{teacherToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "11 - Stale rowVersion must return 409",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Stale update returns 409 Conflict\u0027, function () { pm.response.to.have.status(409); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/students/me",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{studentToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "12 - Student views own record",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student own-record endpoint returns 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "pm.test(\u0027Student can see assigned record\u0027, function () { const d = pm.response.json(); pm.expect(d.hasRecord).to.eql(true); pm.expect(d.record.studentUserId).to.eql(Number(pm.collectionVariables.get(\u0027studentUserId\u0027))); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/students?page=1\u0026pageSize=20",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{studentToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "13 - Student cannot list all records",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student is forbidden from Teacher list endpoint\u0027, function () { pm.response.to.have.status(403); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\n  \"studentUserId\": {{studentUserId}},\n  \"enrollmentNumber\": \"STUDENT-FORBIDDEN-{{runSuffix}}\",\n  \"department\": \"Computer Science\",\n  \"yearOfStudy\": 2\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  "{{baseUrl}}/api/students",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{studentToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "14 - Student cannot create records",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student is forbidden from creating records\u0027, function () { pm.response.to.have.status(403); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "url":  "{{baseUrl}}/api/students/{{studentRecordId}}",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{teacherToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "15 - Teacher deletes StudentRecord",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Delete returns 204\u0027, function () { pm.response.to.have.status(204); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/students/me",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{studentToken}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              }
+                                 },
+                     "name":  "16 - Student record is absent after deletion",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Student endpoint still works after record deletion\u0027, function () { pm.response.to.have.status(200); });",
+                                                                   "pm.test(\u0027Student account remains but record is absent\u0027, function () { const d = pm.response.json(); pm.expect(d.hasRecord).to.eql(false); pm.expect(d.record).to.eql(null); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 }
+             ],
+    "event":  [
+                  {
+                      "script":  {
+                                     "exec":  [
+                                                  "if (pm.info.requestName === \u002701 - Register Student\u0027) {",
+                                                  "    const suffix = Date.now().toString() + Math.floor(Math.random() * 1000).toString();",
+                                                  "    pm.collectionVariables.set(\u0027runSuffix\u0027, suffix);",
+                                                  "    pm.collectionVariables.set(\u0027studentEmail\u0027, \u0027srms.student.\u0027 + suffix + \u0027@example.test\u0027);",
+                                                  "    pm.collectionVariables.set(\u0027teacherEmail\u0027, \u0027srms.teacher.\u0027 + suffix + \u0027@example.test\u0027);",
+                                                  "    pm.collectionVariables.set(\u0027invalidTeacherEmail\u0027, \u0027srms.invalid.teacher.\u0027 + suffix + \u0027@example.test\u0027);",
+                                                  "    pm.collectionVariables.set(\u0027testPassword\u0027, \u0027Srms-Postman-Test-2026!\u0027);",
+                                                  "}"
+                                              ],
+                                     "type":  "text/javascript"
+                                 },
+                      "listen":  "prerequest"
+                  }
+              ]
+}
+

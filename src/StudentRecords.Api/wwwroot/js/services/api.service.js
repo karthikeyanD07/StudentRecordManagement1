@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('srmsApp').factory('ApiService',['$http',function($http){return {get:function(url,params){return $http.get(url,{params:params});},post:function(url,data){return $http.post(url,data);},put:function(url,data){return $http.put(url,data);},remove:function(url){return $http.delete(url);}};}]);})();

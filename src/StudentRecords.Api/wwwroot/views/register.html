@@ -1,0 +1,15 @@
+<section class="auth-layout register-layout" ng-controller="RegisterController">
+ <div class="auth-intro"><p class="eyebrow">ACCESS / 02</p><h1>Make your<br><em>entry.</em></h1><p class="lede">Create a Student account, or register as a Teacher using an invitation supplied by your institution.</p><div class="folio">IDENTITY FIRST <span>—</span> RECORDS SECOND</div></div>
+ <form class="form-panel" name="registerForm" ng-submit="submit()" novalidate>
+  <p class="eyebrow">NEW ACCOUNT</p><h2>Registration</h2>
+  <label for="register-name">Full name</label><input id="register-name" data-testid="register-name" ng-model="form.name" required maxlength="100" autocomplete="name">
+  <div class="field-grid"><div><label for="register-date-of-birth">Date of birth</label><input id="register-date-of-birth" data-testid="register-date-of-birth" type="date" ng-model="form.dateOfBirth" max="{{maxDob}}" required></div><div><label for="register-designation">Designation</label><select id="register-designation" data-testid="register-designation" ng-model="form.designation" ng-options="r for r in roles" required></select></div></div>
+  <label for="register-email">Email address</label><input id="register-email" data-testid="register-email" type="email" ng-model="form.email" required maxlength="254" autocomplete="email">
+  <div ng-if="form.designation==='Teacher'" class="invite-note"><label for="register-invitation-code">One-time invitation code</label><input id="register-invitation-code" data-testid="register-invitation-code" ng-model="form.invitationCode" required minlength="43" maxlength="43" pattern="^[A-Za-z0-9_-]{43}$" autocomplete="off"><small>Supplied privately by your institution/operator. Expires after 72 hours by default.</small></div>
+  <label for="register-password">Password <small>12–128 characters</small></label><input id="register-password" data-testid="register-password" type="password" ng-model="form.password" required minlength="12" maxlength="128" autocomplete="new-password">
+  <label for="register-confirm-password">Confirm password</label><input id="register-confirm-password" type="password" ng-model="form.confirmPassword" required minlength="12" maxlength="128" autocomplete="new-password">
+  <p class="error" role="alert" ng-if="error">{{error}}</p><p class="success" role="status" ng-if="success">{{success}}</p>
+  <button class="primary-button" data-testid="register-submit" type="submit" ng-disabled="busy||registerForm.$invalid">{{busy?'Creating…':'Create account'}} <span>↗</span></button>
+  <p class="form-foot">Already registered? <a href="#/login">Sign in</a></p>
+ </form>
+</section>

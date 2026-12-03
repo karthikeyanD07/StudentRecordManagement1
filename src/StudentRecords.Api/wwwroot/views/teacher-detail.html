@@ -1,0 +1,5 @@
+<section class="content-view narrow-view" ng-controller="TeacherDetailController">
+ <a class="back-link" href="#/teacher/students">← Back to registry</a><p class="eyebrow">TEACHER WORKSPACE / RECORD DETAIL</p><h1>Student <em>record.</em></h1>
+ <div class="detail-sheet" ng-if="record"><p class="eyebrow">STUDENT IDENTITY</p><h2>{{record.name}}</h2><p>{{record.email}}</p><hr><dl><dt>ENROLLMENT NUMBER</dt><dd>{{record.enrollmentNumber}}</dd><dt>DEPARTMENT</dt><dd>{{record.department}}</dd><dt>YEAR OF STUDY</dt><dd>{{record.yearOfStudy}}</dd><dt>LAST UPDATED (UTC)</dt><dd>{{record.updatedAtUtc|date:'medium'}}</dd></dl><div class="actions"><a class="primary-button link-button" ng-href="#/teacher/students/{{record.studentRecordId}}/edit">Edit record ↗</a><button class="quiet-button" ng-click="remove()" ng-disabled="deleting">Delete record</button></div></div>
+ <p class="error" ng-if="error">{{error}}</p>
+</section>

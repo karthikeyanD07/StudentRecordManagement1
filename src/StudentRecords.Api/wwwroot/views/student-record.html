@@ -1,0 +1,7 @@
+<section class="content-view student-view" ng-controller="StudentController">
+ <p class="eyebrow">STUDENT SPACE / MY RECORD</p><h1>Your academic <em>entry.</em></h1><p class="lede">A private, read-only view of the record linked to your account.</p>
+ <div class="state-panel" ng-if="loading">Retrieving your record…</div>
+ <div class="not-assigned" ng-if="!loading&&!data.hasRecord" data-testid="student-no-record"><span class="large-index">—</span><h2>Your student record has not been assigned yet.</h2><p>A Teacher will create and link your academic record. There is nothing you need to submit here.</p></div>
+ <div class="detail-sheet" ng-if="!loading&&data.hasRecord" data-testid="student-own-record"><p class="eyebrow">LINKED RECORD / {{data.record.studentRecordId}}</p><h2>{{data.record.name}}</h2><p>{{data.record.email}}</p><hr><dl><dt>ENROLLMENT NUMBER</dt><dd>{{data.record.enrollmentNumber}}</dd><dt>DEPARTMENT</dt><dd>{{data.record.department}}</dd><dt>YEAR OF STUDY</dt><dd>{{data.record.yearOfStudy}}</dd></dl><p class="readonly-note">READ ONLY · MANAGED BY YOUR INSTITUTION</p></div>
+ <p class="error" ng-if="error">{{error}}</p>
+</section>

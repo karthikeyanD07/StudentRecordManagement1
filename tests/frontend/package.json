@@ -1,0 +1,21 @@
+{
+  "name": "srms-frontend-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "karma start karma.conf.js --single-run",
+    "vendor": "node scripts/vendor-angular.js"
+  },
+  "dependencies": {
+    "angular": "1.8.3",
+    "angular-route": "1.8.3"
+  },
+  "devDependencies": {
+    "jasmine-core": "5.9.0",
+    "karma": "6.4.4",
+    "karma-chrome-launcher": "3.2.0",
+    "karma-jasmine": "5.1.0",
+    "angular-mocks": "1.8.3",
+    "karma-junit-reporter": "2.0.1"
+  }
+}

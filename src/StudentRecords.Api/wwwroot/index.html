@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" ng-app="srmsApp">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e8"><title>Student Records — Registry</title>
+<link rel="stylesheet" href="/css/app.css">
+<script defer src="/lib/angular.min.js"></script>
+<script defer src="/lib/angular-route.min.js"></script>
+<script defer src="/js/app.module.js"></script>
+<script defer src="/js/app.routes.js"></script>
+<script defer src="/js/services/auth.service.js"></script>
+<script defer src="/js/services/api.service.js"></script>
+<script defer src="/js/services/student.service.js"></script>
+<script defer src="/js/services/auth.interceptor.js"></script>
+<script defer src="/js/services/notification.service.js"></script>
+<script defer src="/js/controllers/auth.controller.js"></script>
+<script defer src="/js/controllers/teacher.controller.js"></script>
+<script defer src="/js/controllers/student.controller.js"></script>
+</head>
+<body>
+<header class="masthead"><a class="brand" href="#/login"><span class="brand-mark">S</span><span>STUDENT RECORDS<small>ACADEMIC REGISTRY</small></span></a><nav ng-controller="ShellController"><span class="nav-user" ng-if="auth.user">{{auth.user.name}} · {{auth.user.designation}}</span><button class="text-button" ng-if="auth.user" ng-click="logout()" data-testid="app-logout">Log out ↗</button></nav></header>
+<main class="page-shell"><div ng-view></div></main>
+<footer class="site-footer"><span>REGISTRY / 001</span><span>STUDENT RECORDS MANAGEMENT SYSTEM</span><span>PRIVATE · SYNTHETIC DATA ONLY</span></footer>
+</body></html>

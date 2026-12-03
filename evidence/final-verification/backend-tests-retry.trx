@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9a9c111a-6272-4bfd-86cd-7012a9b312e9" name="karthikeyan.devipras@PSILENL087 2026-12-03 12:18:35" runUser="PSIOG\karthikeyan.devipras" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T12:18:35.1616674+05:30" queuing="2026-12-03T12:18:35.1616679+05:30" start="2026-12-03T12:18:30.4981002+05:30" finish="2026-12-03T12:18:36.9763084+05:30" />
+  <TestSettings name="default" id="5765f4ca-6780-4eca-914d-f16d33f0798b">
+    <Deployment runDeploymentRoot="karthikeyan.devipras_PSILENL087_2026-12-03_12_18_35" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1ff40c2a-c97f-4495-936a-bffd2f06227d" testId="ab3b64cb-57e5-c39b-0034-ad5da1140d40" testName="SqlSchemaIntegrationTests.NormalizedEmailAndStudentRecordUserConstraintsRejectDuplicates" computerName="PSILENL087" duration="00:00:00.2203384" startTime="2026-12-03T12:18:34.8077763+05:30" endTime="2026-12-03T12:18:34.9913573+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ff40c2a-c97f-4495-936a-bffd2f06227d" />
+    <UnitTestResult executionId="41061faa-415c-47da-89ee-4626282044e2" testId="3f296045-264b-d411-e7ff-728dec1c837f" testName="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;GET&quot;, path: &quot;/api/students/eligible-accounts&quot;)" computerName="PSILENL087" duration="00:00:00.0095010" startTime="2026-12-03T12:18:36.7390190+05:30" endTime="2026-12-03T12:18:36.7488781+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41061faa-415c-47da-89ee-4626282044e2" />
+    <UnitTestResult executionId="18270ba2-a673-44b9-afe3-971311f2e7f8" testId="c29f87c4-0b0c-9ccd-cc5e-a181f388d0ab" testName="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;GET&quot;, path: &quot;/api/students/501&quot;)" computerName="PSILENL087" duration="00:00:00.0505716" startTime="2026-12-03T12:18:36.6893759+05:30" endTime="2026-12-03T12:18:36.7386371+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18270ba2-a673-44b9-afe3-971311f2e7f8" />
+    <UnitTestResult executionId="aa084d14-a11d-410d-a72e-f0cd27ea0be2" testId="58abac75-5a05-549f-03ea-1a485135ea78" testName="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;PUT&quot;, path: &quot;/api/students/501&quot;)" computerName="PSILENL087" duration="00:00:03.6467725" startTime="2026-12-03T12:18:33.0428054+05:30" endTime="2026-12-03T12:18:36.6873583+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa084d14-a11d-410d-a72e-f0cd27ea0be2" />
+    <UnitTestResult executionId="9dbb0e20-3f3e-4fdb-9aac-b5a62f7672d7" testId="9d971b6e-5db5-af70-ab85-361fc8fd7082" testName="AuthorizationPipelineTests.StudentCannotCallTeacherListDirectly" computerName="PSILENL087" duration="00:00:00.0077168" startTime="2026-12-03T12:18:36.8123686+05:30" endTime="2026-12-03T12:18:36.8206247+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9dbb0e20-3f3e-4fdb-9aac-b5a62f7672d7" />
+    <UnitTestResult executionId="bf957559-aec7-4b98-9074-8d4c69966a02" testId="97ee616d-d8e7-2832-b92d-e733b881e6ed" testName="AuthorizationPipelineTests.WrongAudienceTokenIsRejected" computerName="PSILENL087" duration="00:00:00.0348566" startTime="2026-12-03T12:18:36.7557684+05:30" endTime="2026-12-03T12:18:36.7909623+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf957559-aec7-4b98-9074-8d4c69966a02" />
+    <UnitTestResult executionId="b1a2322d-3b0b-43eb-9017-79a5ac338cdb" testId="a52736b4-b772-b1de-6b8f-79bd75e3265b" testName="SqlSchemaIntegrationTests.RequiredTablesIndexesAndRowVersionExist" computerName="PSILENL087" duration="00:00:01.6961098" startTime="2026-12-03T12:18:33.0466129+05:30" endTime="2026-12-03T12:18:34.7644255+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1a2322d-3b0b-43eb-9017-79a5ac338cdb" />
+    <UnitTestResult executionId="f3bdc1fc-59e6-44f2-9ac4-600a9e5a557a" testId="6f482073-de81-4945-44e1-f4c80fb8e2e4" testName="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;DELETE&quot;, path: &quot;/api/students/501&quot;)" computerName="PSILENL087" duration="00:00:00.0054880" startTime="2026-12-03T12:18:36.7494646+05:30" endTime="2026-12-03T12:18:36.7552814+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3bdc1fc-59e6-44f2-9ac4-600a9e5a557a" />
+    <UnitTestResult executionId="758dc414-89f0-4868-99a4-7c2e6448450a" testId="4ecc49e8-7dba-a94c-02eb-1243b4f91cb2" testName="AuthorizationPipelineTests.StudentCannotCallTeacherCreateDirectly" computerName="PSILENL087" duration="00:00:00.0130490" startTime="2026-12-03T12:18:36.7984328+05:30" endTime="2026-12-03T12:18:36.8116736+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="758dc414-89f0-4868-99a4-7c2e6448450a" />
+    <UnitTestResult executionId="826e3c3b-2d65-4279-aecb-ec449e7b7f2e" testId="92c3917e-0b1b-c357-299f-b328a5154eab" testName="AuthorizationPipelineTests.AnonymousCannotListStudentRecords" computerName="PSILENL087" duration="00:00:00.0059764" startTime="2026-12-03T12:18:36.7913665+05:30" endTime="2026-12-03T12:18:36.7978021+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="826e3c3b-2d65-4279-aecb-ec449e7b7f2e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AuthorizationPipelineTests.WrongAudienceTokenIsRejected" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="97ee616d-d8e7-2832-b92d-e733b881e6ed">
+      <Execution id="bf957559-aec7-4b98-9074-8d4c69966a02" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="WrongAudienceTokenIsRejected" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;GET&quot;, path: &quot;/api/students/501&quot;)" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="c29f87c4-0b0c-9ccd-cc5e-a181f388d0ab">
+      <Execution id="18270ba2-a673-44b9-afe3-971311f2e7f8" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="StudentCannotCallAnyTeacherCrudOrLookupEndpoint" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.AnonymousCannotListStudentRecords" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="92c3917e-0b1b-c357-299f-b328a5154eab">
+      <Execution id="826e3c3b-2d65-4279-aecb-ec449e7b7f2e" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="AnonymousCannotListStudentRecords" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.StudentCannotCallTeacherListDirectly" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="9d971b6e-5db5-af70-ab85-361fc8fd7082">
+      <Execution id="9dbb0e20-3f3e-4fdb-9aac-b5a62f7672d7" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="StudentCannotCallTeacherListDirectly" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;GET&quot;, path: &quot;/api/students/eligible-accounts&quot;)" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="3f296045-264b-d411-e7ff-728dec1c837f">
+      <Execution id="41061faa-415c-47da-89ee-4626282044e2" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="StudentCannotCallAnyTeacherCrudOrLookupEndpoint" />
+    </UnitTest>
+    <UnitTest name="SqlSchemaIntegrationTests.RequiredTablesIndexesAndRowVersionExist" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="a52736b4-b772-b1de-6b8f-79bd75e3265b">
+      <Execution id="b1a2322d-3b0b-43eb-9017-79a5ac338cdb" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SqlSchemaIntegrationTests" name="RequiredTablesIndexesAndRowVersionExist" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;PUT&quot;, path: &quot;/api/students/501&quot;)" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="58abac75-5a05-549f-03ea-1a485135ea78">
+      <Execution id="aa084d14-a11d-410d-a72e-f0cd27ea0be2" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="StudentCannotCallAnyTeacherCrudOrLookupEndpoint" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.StudentCannotCallTeacherCreateDirectly" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="4ecc49e8-7dba-a94c-02eb-1243b4f91cb2">
+      <Execution id="758dc414-89f0-4868-99a4-7c2e6448450a" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="StudentCannotCallTeacherCreateDirectly" />
+    </UnitTest>
+    <UnitTest name="AuthorizationPipelineTests.StudentCannotCallAnyTeacherCrudOrLookupEndpoint(method: &quot;DELETE&quot;, path: &quot;/api/students/501&quot;)" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="6f482073-de81-4945-44e1-f4c80fb8e2e4">
+      <Execution id="f3bdc1fc-59e6-44f2-9ac4-600a9e5a557a" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="AuthorizationPipelineTests" name="StudentCannotCallAnyTeacherCrudOrLookupEndpoint" />
+    </UnitTest>
+    <UnitTest name="SqlSchemaIntegrationTests.NormalizedEmailAndStudentRecordUserConstraintsRejectDuplicates" storage="c:\users\karthikeyan.devipras\downloads\studentrecordmanagement\tests\studentrecords.integrationtests\bin\release\net10.0\studentrecords.integrationtests.dll" id="ab3b64cb-57e5-c39b-0034-ad5da1140d40">
+      <Execution id="1ff40c2a-c97f-4495-936a-bffd2f06227d" />
+      <TestMethod codeBase="C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\tests\StudentRecords.IntegrationTests\bin\Release\net10.0\StudentRecords.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SqlSchemaIntegrationTests" name="NormalizedEmailAndStudentRecordUserConstraintsRejectDuplicates" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ab3b64cb-57e5-c39b-0034-ad5da1140d40" executionId="1ff40c2a-c97f-4495-936a-bffd2f06227d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f296045-264b-d411-e7ff-728dec1c837f" executionId="41061faa-415c-47da-89ee-4626282044e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c29f87c4-0b0c-9ccd-cc5e-a181f388d0ab" executionId="18270ba2-a673-44b9-afe3-971311f2e7f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58abac75-5a05-549f-03ea-1a485135ea78" executionId="aa084d14-a11d-410d-a72e-f0cd27ea0be2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d971b6e-5db5-af70-ab85-361fc8fd7082" executionId="9dbb0e20-3f3e-4fdb-9aac-b5a62f7672d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="97ee616d-d8e7-2832-b92d-e733b881e6ed" executionId="bf957559-aec7-4b98-9074-8d4c69966a02" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a52736b4-b772-b1de-6b8f-79bd75e3265b" executionId="b1a2322d-3b0b-43eb-9017-79a5ac338cdb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f482073-de81-4945-44e1-f4c80fb8e2e4" executionId="f3bdc1fc-59e6-44f2-9ac4-600a9e5a557a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4ecc49e8-7dba-a94c-02eb-1243b4f91cb2" executionId="758dc414-89f0-4868-99a4-7c2e6448450a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92c3917e-0b1b-c357-299f-b328a5154eab" executionId="826e3c3b-2d65-4279-aecb-ec449e7b7f2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.51]   Discovering: StudentRecords.IntegrationTests&#xD;
+[xUnit.net 00:00:00.74]   Discovered:  StudentRecords.IntegrationTests&#xD;
+[xUnit.net 00:00:00.84]   Starting:    StudentRecords.IntegrationTests&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using 'C:\Users\karthikeyan.devipras\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\src\StudentRecords.Api&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 PUT https://localhost/api/students/501 - application/json;+charset=utf-8 90&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]&#xD;
+      AuthenticationScheme: Bearer was forbidden.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 PUT https://localhost/api/students/501 - 403 - application/json;+charset=utf-8 235.2581ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET https://localhost/api/students/501 - - -&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]&#xD;
+      AuthenticationScheme: Bearer was forbidden.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET https://localhost/api/students/501 - 403 - application/json;+charset=utf-8 34.7655ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET https://localhost/api/students/eligible-accounts - - -&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]&#xD;
+      AuthenticationScheme: Bearer was forbidden.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET https://localhost/api/students/eligible-accounts - 403 - application/json;+charset=utf-8 6.5884ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 DELETE https://localhost/api/students/501 - - -&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]&#xD;
+      AuthenticationScheme: Bearer was forbidden.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 DELETE https://localhost/api/students/501 - 403 - application/json;+charset=utf-8 2.8085ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET https://localhost/api/auth/me - - -&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]&#xD;
+      Failed to validate the token.&#xD;
+      Microsoft.IdentityModel.Tokens.SecurityTokenInvalidAudienceException: IDX10214: Audience validation failed. Audiences: 'wrong-audience'. Did not match: validationParameters.ValidAudience: 'StudentRecordsManagement.Web' or validationParameters.ValidAudiences: 'null'.&#xD;
+         at Microsoft.IdentityModel.Tokens.Validators.ValidateAudience(IEnumerable`1 audiences, SecurityToken securityToken, TokenValidationParameters validationParameters)&#xD;
+         at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)&#xD;
+         at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[7]&#xD;
+      Bearer was not authenticated. Failure message: IDX10214: Audience validation failed. Audiences: 'wrong-audience'. Did not match: validationParameters.ValidAudience: 'StudentRecordsManagement.Web' or validationParameters.ValidAudiences: 'null'.&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      DenyAnonymousAuthorizationRequirement: Requires an authenticated user.&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]&#xD;
+      AuthenticationScheme: Bearer was challenged.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET https://localhost/api/auth/me - 401 - application/json;+charset=utf-8 30.3240ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET https://localhost/api/students - - -&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      DenyAnonymousAuthorizationRequirement: Requires an authenticated user.&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]&#xD;
+      AuthenticationScheme: Bearer was challenged.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET https://localhost/api/students - 401 - application/json;+charset=utf-8 1.6218ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 POST https://localhost/api/students - application/json;+charset=utf-8 80&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]&#xD;
+      AuthenticationScheme: Bearer was forbidden.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 POST https://localhost/api/students - 403 - application/json;+charset=utf-8 1.4821ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET https://localhost/api/students - - -&#xD;
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]&#xD;
+      Authorization failed. These requirements were not met:&#xD;
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)&#xD;
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]&#xD;
+      AuthenticationScheme: Bearer was forbidden.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET https://localhost/api/students - 403 - application/json;+charset=utf-8 1.9425ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:04.70]   Finished:    StudentRecords.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

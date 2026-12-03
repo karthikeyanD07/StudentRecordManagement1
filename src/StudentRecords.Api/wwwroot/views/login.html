@@ -1,0 +1,11 @@
+<section class="auth-layout" ng-controller="LoginController">
+ <div class="auth-intro"><p class="eyebrow">ACCESS / 01</p><h1>Welcome<br><em>back.</em></h1><p class="lede">A considered space for academic records. Sign in to continue to your registry.</p><div class="folio">EST. 2026 <span>—</span> STUDENT RECORDS</div></div>
+ <form class="form-panel" name="loginForm" ng-submit="submit()" novalidate>
+  <p class="eyebrow">ACCOUNT ACCESS</p><h2>Sign in</h2>
+  <label for="login-email">Email address</label><input id="login-email" data-testid="login-email" type="email" ng-model="form.email" required maxlength="254" autocomplete="username">
+  <label for="login-password">Password</label><input id="login-password" data-testid="login-password" type="password" ng-model="form.password" required minlength="12" maxlength="128" autocomplete="current-password">
+  <p class="error" role="alert" ng-if="error" data-testid="login-error">{{error}}</p>
+  <button class="primary-button" data-testid="login-submit" type="submit" ng-disabled="busy||loginForm.$invalid">{{busy?'Signing in…':'Sign in'}} <span>↗</span></button>
+  <p class="form-foot">New to the registry? <a href="#/register">Create an account</a></p>
+ </form>
+</section>

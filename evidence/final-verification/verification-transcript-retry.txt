@@ -1,0 +1,231 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203121818
+Username: PSIOG\karthikeyan.devipras
+RunAs User: PSIOG\karthikeyan.devipras
+Configuration Name: 
+Machine: PSILENL087 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 11888
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\evidence\final-verification\verification-transcript-retry.txt
+
+===== SQL CONNECTION =====
+TestDatabase
+         CheckedAt
+------------------------------------------------------------------------------------------------------------------------
+-------- -----------------------
+SRMS_TestOnly
+         2026-12-03 12:18:18.530
+
+(1 rows affected)
+
+===== RESTORE =====
+Restore complete (2.3s)
+
+Build succeeded in 2.5s
+
+===== RELEASE BUILD =====
+  StudentRecords.Application net10.0 succeeded (0.9s) → src\StudentRecords.Application\bin\Release\net10.0\StudentRecord
+s.Application.dll
+  SyntheticSeedTool net10.0 succeeded (1.8s) → tools\SyntheticSeedTool\bin\Release\net10.0\SyntheticSeedTool.dll
+  TeacherInviteTool net10.0 succeeded (1.9s) → tools\TeacherInviteTool\bin\Release\net10.0\TeacherInviteTool.dll
+  StudentRecords.Infrastructure net10.0 succeeded (1.4s) → src\StudentRecords.Infrastructure\bin\Release\net10.0\Student
+Records.Infrastructure.dll
+  StudentRecords.UnitTests net10.0 succeeded (1.6s) → tests\StudentRecords.UnitTests\bin\Release\net10.0\StudentRecords.
+UnitTests.dll
+  StudentRecords.Api net10.0 succeeded (2.7s) → src\StudentRecords.Api\bin\Release\net10.0\StudentRecords.Api.dll
+  StudentRecords.IntegrationTests net10.0 succeeded (1.2s) → tests\StudentRecords.IntegrationTests\bin\Release\net10.0\S
+tudentRecords.IntegrationTests.dll
+
+Build succeeded in 5.8s
+
+===== BACKEND TESTS =====
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.43]   Discovering: StudentRecords.UnitTests
+[xUnit.net 00:00:00.51]   Discovering: StudentRecords.IntegrationTests
+[xUnit.net 00:00:00.59]   Discovered:  StudentRecords.UnitTests
+[xUnit.net 00:00:00.65]   Starting:    StudentRecords.UnitTests
+[xUnit.net 00:00:00.74]   Discovered:  StudentRecords.IntegrationTests
+[xUnit.net 00:00:00.84]   Starting:    StudentRecords.IntegrationTests
+[xUnit.net 00:00:01.74]   Finished:    StudentRecords.UnitTests
+Results File: C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\evidence\final-verification\backend-tests-
+retry.trx
+  StudentRecords.UnitTests test net10.0 succeeded (4.9s)
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]
+      User profile is available. Using 'C:\Users\karthikeyan.devipras\AppData\Local\ASP.NET\DataProtection-Keys' as key
+repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\src\StudentRecords.Api
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PUT https://localhost/api/students/501 - application/json;+charset=utf-8 90
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
+      AuthenticationScheme: Bearer was forbidden.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PUT https://localhost/api/students/501 - 403 - application/json;+charset=utf-8 235.2581m
+s
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET https://localhost/api/students/501 - - -
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
+      AuthenticationScheme: Bearer was forbidden.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET https://localhost/api/students/501 - 403 - application/json;+charset=utf-8 34.7655ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET https://localhost/api/students/eligible-accounts - - -
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
+      AuthenticationScheme: Bearer was forbidden.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET https://localhost/api/students/eligible-accounts - 403 - application/json;+charset=u
+tf-8 6.5884ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 DELETE https://localhost/api/students/501 - - -
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
+      AuthenticationScheme: Bearer was forbidden.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 DELETE https://localhost/api/students/501 - 403 - application/json;+charset=utf-8 2.8085
+ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET https://localhost/api/auth/me - - -
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
+      Failed to validate the token.
+      Microsoft.IdentityModel.Tokens.SecurityTokenInvalidAudienceException: IDX10214: Audience validation failed. Audien
+ces: 'wrong-audience'. Did not match: validationParameters.ValidAudience: 'StudentRecordsManagement.Web' or validationPa
+rameters.ValidAudiences: 'null'.
+         at Microsoft.IdentityModel.Tokens.Validators.ValidateAudience(IEnumerable`1 audiences, SecurityToken securityTo
+ken, TokenValidationParameters validationParameters)
+         at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToke
+n, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+         at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenV
+alidationParameters validationParameters, BaseConfiguration configuration)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[7]
+      Bearer was not authenticated. Failure message: IDX10214: Audience validation failed. Audiences: 'wrong-audience'.
+Did not match: validationParameters.ValidAudience: 'StudentRecordsManagement.Web' or validationParameters.ValidAudiences
+: 'null'.
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
+      AuthenticationScheme: Bearer was challenged.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET https://localhost/api/auth/me - 401 - application/json;+charset=utf-8 30.3240ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET https://localhost/api/students - - -
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
+      AuthenticationScheme: Bearer was challenged.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET https://localhost/api/students - 401 - application/json;+charset=utf-8 1.6218ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST https://localhost/api/students - application/json;+charset=utf-8 80
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
+      AuthenticationScheme: Bearer was forbidden.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST https://localhost/api/students - 403 - application/json;+charset=utf-8 1.4821ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET https://localhost/api/students - - -
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Teacher)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[13]
+      AuthenticationScheme: Bearer was forbidden.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET https://localhost/api/students - 403 - application/json;+charset=utf-8 1.9425ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:04.70]   Finished:    StudentRecords.IntegrationTests
+WARNING: Overwriting results file: C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\evidence\final-verifi
+cation\backend-tests-retry.trx
+Results File: C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\evidence\final-verification\backend-tests-
+retry.trx
+  StudentRecords.IntegrationTests test net10.0 succeeded (7.9s)
+
+Test summary: total: 23, failed: 0, succeeded: 23, skipped: 0, duration: 7.9s
+Build succeeded in 8.6s
+
+===== FRONTEND TESTS =====
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache i
+f you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerfu
+l.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabi
+lities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorb
+itant rates) by contacting i@izs.me
+npm warn deprecated angular-route@1.8.3: For the actively supported Angular, see https://www.npmjs.com/package/@angular/
+core. AngularJS support has officially ended. For extended AngularJS support options, see https://goo.gle/angularjs-path
+-forward.
+npm warn deprecated angular@1.8.3: For the actively supported Angular, see https://www.npmjs.com/package/@angular/core.
+AngularJS support has officially ended. For extended AngularJS support options, see https://goo.gle/angularjs-path-forwa
+rd.
+
+added 165 packages, and audited 166 packages in 21s
+
+29 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+
+> srms-frontend-tests@1.0.0 test
+> karma start karma.conf.js --single-run
+
+03 12 2026 12:18:59.972:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+03 12 2026 12:18:59.976:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+03 12 2026 12:18:59.982:INFO [launcher]: Starting browser ChromeHeadless
+
+===== VULNERABILITY AUDIT =====
+Restore complete (2.5s)
+
+Build succeeded in 2.8s
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+The given project `StudentRecords.Api` has no vulnerable packages given the current sources.
+The given project `StudentRecords.Application` has no vulnerable packages given the current sources.
+The given project `StudentRecords.Infrastructure` has no vulnerable packages given the current sources.
+The given project `StudentRecords.UnitTests` has no vulnerable packages given the current sources.
+The given project `StudentRecords.IntegrationTests` has no vulnerable packages given the current sources.
+The given project `TeacherInviteTool` has no vulnerable packages given the current sources.
+The given project `SyntheticSeedTool` has no vulnerable packages given the current sources.
+
+PHASE 1 RETRY COMPLETED.
+**********************
+Windows PowerShell transcript end
+End time: 20261203121919
+**********************

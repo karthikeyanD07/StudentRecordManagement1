@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('srmsApp').controller('StudentController',['$scope','StudentService','NotificationService',function($scope,students,notify){$scope.loading=true;students.mine().then(function(r){$scope.data=r.data;},function(e){$scope.error=notify.message(e);}).finally(function(){$scope.loading=false;});}]);})();

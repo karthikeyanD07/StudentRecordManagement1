@@ -1,0 +1,33 @@
+erDiagram
+  AppUsers ||--o| StudentRecords : "has zero or one"
+  AppUsers {
+    bigint UserId PK
+    nvarchar Name
+    date DateOfBirth
+    varchar Designation
+    nvarchar Email
+    nvarchar NormalizedEmail UK
+    nvarchar PasswordHash
+    datetime2 CreatedAtUtc
+    datetime2 UpdatedAtUtc
+    bit IsActive
+  }
+  StudentRecords {
+    bigint StudentRecordId PK
+    bigint UserId FK,UK
+    nvarchar EnrollmentNumber
+    nvarchar NormalizedEnrollmentNumber UK
+    nvarchar Department
+    smallint YearOfStudy
+    datetime2 CreatedAtUtc
+    datetime2 UpdatedAtUtc
+    rowversion RowVersion
+  }
+  TeacherInvitations {
+    bigint InvitationId PK
+    binary TokenHash UK
+    datetime2 CreatedAtUtc
+    datetime2 ExpiresAtUtc
+    datetime2 ConsumedAtUtc
+    datetime2 RevokedAtUtc
+  }

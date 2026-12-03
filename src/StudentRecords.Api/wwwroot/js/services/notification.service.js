@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('srmsApp').factory('NotificationService',[function(){return {message:function(e){var d=e&&e.data;return d&&(d.detail||d.title)||'Something went wrong. Please try again.';}};}]);})();

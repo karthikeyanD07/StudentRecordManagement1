@@ -1,0 +1,83 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203121709
+Username: PSIOG\karthikeyan.devipras
+RunAs User: PSIOG\karthikeyan.devipras
+Configuration Name: 
+Machine: PSILENL087 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 11888
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\karthikeyan.devipras\Downloads\StudentRecordManagement\evidence\final-verification\verification-transcript.txt
+
+===== 1. ENVIRONMENT =====
+.NET SDK:
+ Version:           10.0.404
+ Commit:            2ab2854867
+ Workload version:  10.0.400-manifests.ad9f6d83
+ MSBuild version:   18.9.15+2ab285486
+
+Runtime Environment:
+ OS Name:     Windows
+ OS Version:  10.0.19045
+ OS Platform: Windows
+ RID:         win-x64
+ Base Path:   C:\Users\karthikeyan.devipras\.dotnet\sdk\10.0.404\
+
+.NET workloads installed:
+There are no installed workloads to display.
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      10.0.15
+  Architecture: x64
+  Commit:       8e0f8ed231
+
+.NET SDKs installed:
+  10.0.404 [C:\Users\karthikeyan.devipras\.dotnet\sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.15 [C:\Users\karthikeyan.devipras\.dotnet\shared\Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.15 [C:\Users\karthikeyan.devipras\.dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 10.0.15 [C:\Users\karthikeyan.devipras\.dotnet\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  DOTNET_ROOT                              [C:\Users\karthikeyan.devipras\.dotnet]
+
+global.json file:
+  Not found
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+v24.19.0
+11.17.0
+git version 2.56.0.windows.4
+
+===== 2. SQL TEST CONNECTION =====
+Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : SSL Provider: The certificate chain was issued by an authority
+that is not trusted.
+.
+Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Client unable to establish connection. For solutions related to
+ encryption errors, see https://go.microsoft.com/fwlink/?linkid=2226722.
+
+PHASE 1 FAILED: SQL test database connection failed.
+**********************
+Windows PowerShell transcript end
+End time: 20261203121714
+**********************

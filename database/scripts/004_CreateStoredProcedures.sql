@@ -1,0 +1,1 @@
+-- No stored procedures are required by the current implementation. Direct parameterized ADO.NET statements are used.

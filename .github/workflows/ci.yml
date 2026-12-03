@@ -1,0 +1,107 @@
+name: build-and-test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "SRMS_CI_Only_Strong_Password_2026!"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'SRMS_CI_Only_Strong_Password_2026!' -C -Q 'SELECT 1' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+          --health-start-period 30s
+    env:
+      SRMS_TEST_CONNECTION: "Server=localhost,1433;Database=SRMS_TestOnly;User Id=sa;Password=SRMS_CI_Only_Strong_Password_2026!;TrustServerCertificate=True;Encrypt=True"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Wait for SQL Server and locate service container
+        shell: bash
+        run: |
+          for i in {1..30}; do
+            SQL_CONTAINER=$(docker ps --filter "ancestor=mcr.microsoft.com/mssql/server:2022-latest" --format '{{.ID}}' | head -n1)
+            if [ -n "$SQL_CONTAINER" ] && docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "SQL_CONTAINER=$SQL_CONTAINER" >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 5
+          done
+          test -n "${SQL_CONTAINER:-}" || { echo "SQL Server did not become ready"; exit 1; }
+        env:
+          MSSQL_SA_PASSWORD: "SRMS_CI_Only_Strong_Password_2026!"
+      - name: Create isolated integration database
+        run: |
+          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "IF DB_ID(N'SRMS_TestOnly') IS NULL CREATE DATABASE SRMS_TestOnly;"
+        env:
+          MSSQL_SA_PASSWORD: "SRMS_CI_Only_Strong_Password_2026!"
+      - name: Mount repository scripts into SQL Server container
+        run: |
+          docker exec "$SQL_CONTAINER" mkdir -p /work
+          docker cp "$GITHUB_WORKSPACE/database" "$SQL_CONTAINER:/work/database"
+      - name: Apply committed SQL schema
+        run: |
+          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d SRMS_TestOnly -i /work/database/scripts/002_CreateTablesAndConstraints.sql
+          docker exec "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d SRMS_TestOnly -i /work/database/scripts/003_CreateIndexes.sql
+        env:
+          MSSQL_SA_PASSWORD: "SRMS_CI_Only_Strong_Password_2026!"
+      - name: Restore
+        run: dotnet restore StudentRecordsManagement.sln
+      - name: Build Release
+        run: dotnet build StudentRecordsManagement.sln --configuration Release --no-restore
+      - name: Dependency vulnerability report
+        run: dotnet list StudentRecordsManagement.sln package --vulnerable --include-transitive
+        continue-on-error: true
+      - name: Unit and integration tests
+        run: dotnet test StudentRecordsManagement.sln --configuration Release --no-build --logger "trx;LogFileName=backend-tests.trx"
+      - name: Upload backend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: "**/TestResults/*.trx"
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/frontend/package-lock.json
+      - uses: browser-actions/setup-chrome@v1
+      - name: Install pinned dependencies
+        working-directory: tests/frontend
+        run: npm ci
+      - name: Vendor local AngularJS runtime
+        working-directory: tests/frontend
+        run: npm run vendor
+      - name: Verify runtime assets exist
+        run: test -s src/StudentRecords.Api/wwwroot/lib/angular.min.js && test -s src/StudentRecords.Api/wwwroot/lib/angular-route.min.js
+      - name: Dependency audit
+        working-directory: tests/frontend
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      - name: Jasmine/Karma tests
+        working-directory: tests/frontend
+        run: npm test
+      - name: Upload frontend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-results
+          path: tests/TestResults/frontend/
